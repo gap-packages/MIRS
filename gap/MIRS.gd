@@ -1,7 +1,7 @@
 #
 # MIRS: Maximal irreducible solvable subgroups of GL(n,q)
 #
-#! @Chapter Introduction
+#! @Chapter Maximal irreducible solvable subgroups
 #!
 #! This package constructs the maximal irreducible solvable subgroups of
 #! <M>GL(n,q)</M> up to conjugacy, for arbitrary prime powers <M>q</M> and all
@@ -22,7 +22,6 @@
 #! <M>GL(n,q)</M>, and functions to identify a given group among them, but only
 #! for <M>q^n &lt; 2^{24}</M>.
 #!
-#! @Chapter Maximal irreducible solvable subgroups
 #! @Section Constructing the groups
 
 #! @BeginGroup MIRSGLGroup

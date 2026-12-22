@@ -17,6 +17,13 @@ Mathematics 2346, Springer, 2024).
 
 Run `gap makedoc.g` to build the manual.
 
+## Background
+
+The mathematics in this package is the work of Mikko Korhonen: the
+classification in the book, the construction of the groups derived from it, and
+the precomputed data on subgroups of symplectic groups. The latter two come from
+his Magma package. Max Horn ported it to GAP and maintains the GAP version.
+
 ## Contact
 
 Please report issues at <https://github.com/gap-packages/MIRS/issues>.

@@ -10,6 +10,17 @@ fi;
 AutoDoc( rec(
     scaffold := rec(
         bib := "MIRS.bib",
+        TitlePage := rec(
+            Acknowledgements := """
+                The mathematics in this package is the work of Mikko Korhonen:
+                the classification in <Cite Key="Kor24"/>, the construction of
+                the groups derived from it, and the precomputed data on
+                subgroups of symplectic groups. The latter two come from his
+                &Magma; package
+                <URL Text="MIRS">https://github.com/korhonenmikko/MIRS</URL>.
+                Max Horn ported it to &GAP; and maintains the &GAP; version.
+                """,
+        ),
         entities := rec(
             Magma := "<Package>Magma</Package>",
             IRREDSOL := "<Package>IRREDSOL</Package>",
