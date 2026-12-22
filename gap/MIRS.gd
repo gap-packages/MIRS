@@ -5,14 +5,18 @@
 #!
 #! This package constructs the maximal irreducible solvable subgroups of
 #! <M>GL(n,q)</M> up to conjugacy, for arbitrary prime powers <M>q</M> and all
-#! <M>n \leq 127</M>, as well as many larger <M>n</M>; see
-#! <Ref Func="IsAvailableMIRSGL"/>. It is a &GAP; version of the &Magma; package
-#! of the same name by Mikko Korhonen, and is based on the classification
-#! in <Cite Key="Kor24"/>.
+#! <M>n \leq 127</M>, as well as many larger <M>n</M>. It is a &GAP; version of
+#! the &Magma; package of the same name by Mikko Korhonen, and is based on the
+#! classification in <Cite Key="Kor24"/>.
 #!
 #! <Q>Maximal irreducible solvable</Q> means maximal among the solvable
 #! subgroups of <M>GL(n,q)</M>, and irreducible. Such a group need not be
 #! absolutely irreducible, for example for <M>GL(14,13)</M>.
+#!
+#! The groups are available if <M>n</M> is not divisible by <M>2^7</M>,
+#! <M>3^5</M>, <M>5^4</M>, <M>7^3</M>, <M>11^3</M>, or <M>r^2</M> for a prime
+#! <M>r \geq 13</M>. The smallest degrees excluded by this are 128, 169, 243,
+#! 256 and 289.
 #!
 #! The package &IRREDSOL; provides <E>all</E> irreducible solvable subgroups of
 #! <M>GL(n,q)</M>, and functions to identify a given group among them, but only
@@ -21,42 +25,93 @@
 #! @Chapter Maximal irreducible solvable subgroups
 #! @Section Constructing the groups
 
+#! @BeginGroup MIRSGLGroup
 #! @Arguments n, q
 #! @Returns a list of matrix groups
 #! @Description
 #!   Returns representatives of the conjugacy classes of maximal irreducible
-#!   solvable subgroups of <M>GL(n,q)</M>. The imprimitive groups come first.
+#!   solvable subgroups of <M>GL(n,q)</M>. The primitive groups come last.
 #!   The order of each group is known.
 #!
-#!   The <M>i</M>-th group has the same order as the <M>i</M>-th group returned by
-#!   the &Magma; package, but the generators are different.
+#!   The short name <C>MIRSGL</C> is that of the corresponding function in the
+#!   &Magma; package. The <M>i</M>-th group has the same order as the
+#!   <M>i</M>-th group returned there, but the generators are different.
 #! @BeginExampleSession
-#! gap> List(MIRSGL(4,3), Size);
+#! gap> L := MaximalIrreducibleSolvableSubgroupRepsOfGL(4, 3);;
+#! gap> List(L, Size);
 #! [ 4608, 320, 2304, 640 ]
 #! @EndExampleSession
-DeclareGlobalFunction( "MIRSGL" );
+DeclareGlobalFunction( "MaximalIrreducibleSolvableSubgroupRepsOfGL" );
+#! @Arguments n, q
+DeclareSynonym( "MIRSGL", MaximalIrreducibleSolvableSubgroupRepsOfGL );
+#! @EndGroup
+
+#! @Arguments n, q
+#! @Returns a positive integer or <K>fail</K>
+#! @Description
+#!   Returns the number of groups in the list returned by
+#!   <Ref Func="MaximalIrreducibleSolvableSubgroupRepsOfGL"/>, without
+#!   constructing them, or <K>fail</K> if the groups of degree <A>n</A> are not
+#!   available.
+#! @BeginExampleSession
+#! gap> NrMaximalIrreducibleSolvableSubgroupRepsOfGL(4, 3);
+#! 4
+#! gap> NrMaximalIrreducibleSolvableSubgroupRepsOfGL(120, 7);
+#! 240
+#! gap> NrMaximalIrreducibleSolvableSubgroupRepsOfGL(128, 3);
+#! fail
+#! @EndExampleSession
+DeclareGlobalFunction( "NrMaximalIrreducibleSolvableSubgroupRepsOfGL" );
+
+#! @Arguments n, q, i
+#! @Returns a matrix group
+#! @Description
+#!   Returns the <A>i</A>-th group in the list returned by
+#!   <Ref Func="MaximalIrreducibleSolvableSubgroupRepsOfGL"/>, without
+#!   constructing the others.
+#! @BeginExampleSession
+#! gap> Size(MaximalIrreducibleSolvableSubgroupOfGL(4, 3, 2));
+#! 320
+#! @EndExampleSession
+DeclareGlobalFunction( "MaximalIrreducibleSolvableSubgroupOfGL" );
+
+#! @Arguments n, q
+#! @Returns an iterator
+#! @Description
+#!   Returns an iterator over the groups in the list returned by
+#!   <Ref Func="MaximalIrreducibleSolvableSubgroupRepsOfGL"/>, which constructs
+#!   each group only when it is needed.
+#! @BeginExampleSession
+#! gap> iter := IteratorMaximalIrreducibleSolvableSubgroupRepsOfGL(4, 3);;
+#! gap> Size(NextIterator(iter));
+#! 4608
+#! @EndExampleSession
+DeclareGlobalFunction( "IteratorMaximalIrreducibleSolvableSubgroupRepsOfGL" );
+
+#! @Section Primitive groups
 
 #! @Arguments n, q
 #! @Returns a list of matrix groups
 #! @Description
 #!   Returns the primitive groups among those returned by
-#!   <Ref Func="MIRSGL"/>, that is, those which do not preserve a nontrivial
-#!   direct sum decomposition of the natural module.
+#!   <Ref Func="MaximalIrreducibleSolvableSubgroupRepsOfGL"/>, that is, those
+#!   which do not preserve a nontrivial direct sum decomposition of the natural
+#!   module.
 #! @BeginExampleSession
-#! gap> List(PrimitiveMIRSGL(4,3), Size);
+#! gap> List(PrimitiveMaximalIrreducibleSolvableSubgroupRepsOfGL(4, 3), Size);
 #! [ 320, 2304, 640 ]
 #! @EndExampleSession
-DeclareGlobalFunction( "PrimitiveMIRSGL" );
+DeclareGlobalFunction( "PrimitiveMaximalIrreducibleSolvableSubgroupRepsOfGL" );
 
-#! @Arguments n
-#! @Returns <K>true</K> or <K>false</K>
+#! @Arguments n, q
+#! @Returns a non-negative integer or <K>fail</K>
 #! @Description
-#!   Returns whether <Ref Func="MIRSGL"/> supports degree <A>n</A>. This is the
-#!   case if <A>n</A> is not divisible by <M>2^7</M>, <M>3^5</M>, <M>5^4</M>,
-#!   <M>7^3</M>, <M>11^3</M>, or <M>r^2</M> for a prime <M>r \geq 13</M>.
-#!   In particular, all <M>n \leq 127</M> are supported.
+#!   Returns the number of groups in the list returned by
+#!   <Ref Func="PrimitiveMaximalIrreducibleSolvableSubgroupRepsOfGL"/>, without
+#!   constructing them, or <K>fail</K> if the groups of degree <A>n</A> are not
+#!   available.
 #! @BeginExampleSession
-#! gap> Filtered([1..300], n -> not IsAvailableMIRSGL(n));
-#! [ 128, 169, 243, 256, 289 ]
+#! gap> NrPrimitiveMaximalIrreducibleSolvableSubgroupRepsOfGL(4, 3);
+#! 3
 #! @EndExampleSession
-DeclareGlobalFunction( "IsAvailableMIRSGL" );
+DeclareGlobalFunction( "NrPrimitiveMaximalIrreducibleSolvableSubgroupRepsOfGL" );

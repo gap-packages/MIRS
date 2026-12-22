@@ -233,8 +233,10 @@ BindGlobal("MIRS_ConjugateChoices", function(q, primes, Xs)
     end));
 end);
 
-BindGlobal("MIRS_PrimitiveGroups", function(n, q)
-    local result, mu, v, factors, primes, K, Xs, Ys;
+# Describes the primitive maximal irreducible solvable subgroups of GL(n,q),
+# without constructing them, by records with the components mu, v and Xs.
+BindGlobal("MIRS_PrimitiveTypes", function(n, q)
+    local result, mu, v, factors, primes, Xs, Ys;
 
     result := [];
     for mu in DivisorsInt(n) do
@@ -242,14 +244,14 @@ BindGlobal("MIRS_PrimitiveGroups", function(n, q)
         if mu = 1 then
             # GammaL(1,9) < GL(2,3) is not maximal solvable
             if [n, q] <> [2, 3] then
-                Add(result, MIRS_PrimitiveGroup(MIRS_MatrixField(q, n), 1, []));
+                Add(result, rec( mu := 1, v := n, Xs := [] ));
             fi;
             continue;
         fi;
 
         factors := Collected(Factors(mu));
         primes := List(factors, f -> f[1]);
-        if ForAny(primes, r -> (q^v - 1) mod r <> 0) then
+        if ForAny(primes, r -> PowerModInt(q, v, r) <> 1) then
             continue;
         fi;
         # not maximal solvable
@@ -257,15 +259,28 @@ BindGlobal("MIRS_PrimitiveGroups", function(n, q)
             continue;
         fi;
 
-        K := MIRS_MatrixField(q, v);
         for Xs in MIRS_Tuples(List(factors, f -> MIRS_MaximalSolvableGSp(f[2], f[1]))) do
             if not MIRS_IsMaximalSolvableChoice(q, primes, Xs) then
                 continue;
             fi;
             for Ys in MIRS_ConjugateChoices(q, primes, Xs) do
-                Add(result, MIRS_PrimitiveGroup(K, mu, Ys));
+                Add(result, rec( mu := mu, v := v, Xs := Ys ));
             od;
         od;
     od;
     return result;
+end);
+
+# Returns a function that constructs the subgroup of GL(n,q) of a given type.
+# It stores the fields GF(q^v), because many types share them.
+BindGlobal("MIRS_PrimitiveGroupConstructor", function(q)
+    local fields;
+
+    fields := [];
+    return function(type)
+        if not IsBound(fields[type.v]) then
+            fields[type.v] := MIRS_MatrixField(q, type.v);
+        fi;
+        return MIRS_PrimitiveGroup(fields[type.v], type.mu, type.Xs);
+    end;
 end);

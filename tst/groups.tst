@@ -17,7 +17,7 @@ gap> ForAll([ [1,2], [1,9], [2,2], [2,3], [2,5], [2,7], [2,9], [2,31], [3,2], [3
 true
 
 # not all groups are absolutely irreducible
-gap> List(PrimitiveMIRSGL(14, 13), G -> MTX.IsAbsolutelyIrreducible(
+gap> List(PrimitiveMaximalIrreducibleSolvableSubgroupRepsOfGL(14, 13), G -> MTX.IsAbsolutelyIrreducible(
 >      GModuleByMats(GeneratorsOfGroup(G), GF(13))));
 [ true, true, true, true, false ]
 
@@ -29,7 +29,7 @@ gap> List(MIRS_AffineGroups(16), Size);
 gap> ForAll([ [6,5], [8,3], [12,7] ], function(nq)
 >      local all, prim;
 >      all := List(MIRSGL(nq[1], nq[2]), Size);
->      prim := List(PrimitiveMIRSGL(nq[1], nq[2]), Size);
+>      prim := List(PrimitiveMaximalIrreducibleSolvableSubgroupRepsOfGL(nq[1], nq[2]), Size);
 >      return all{[Length(all)-Length(prim)+1 .. Length(all)]} = prim;
 >    end);
 true
@@ -39,10 +39,8 @@ gap> List(MIRSGL(2, 65537), Size);
 [ 8589934592, 8590196736, 1572864 ]
 
 # arguments
-gap> Filtered([1 .. 300], n -> not IsAvailableMIRSGL(n));
+gap> Filtered([1 .. 300], n -> NrMaximalIrreducibleSolvableSubgroupRepsOfGL(n, 2) = fail);
 [ 128, 169, 243, 256, 289 ]
-gap> IsAvailableMIRSGL(0);
-Error, <n> must be a positive integer
 gap> MIRSGL(0, 3);
 Error, <n> must be a positive integer
 gap> MIRSGL(2, 6);

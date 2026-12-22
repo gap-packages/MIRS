@@ -9,10 +9,11 @@ Classical Groups*](https://doi.org/10.1007/978-3-031-62915-0) (Lecture Notes in
 Mathematics 2346, Springer, 2024).
 
     gap> LoadPackage("MIRS");
-    gap> List(MIRSGL(4,3), Size);
+    gap> NrMaximalIrreducibleSolvableSubgroupRepsOfGL(4, 3);
+    4
+    gap> L := MaximalIrreducibleSolvableSubgroupRepsOfGL(4, 3);;
+    gap> List(L, Size);
     [ 4608, 320, 2304, 640 ]
-    gap> List(PrimitiveMIRSGL(4,3), Size);
-    [ 320, 2304, 640 ]
 
 Run `gap makedoc.g` to build the manual.
 

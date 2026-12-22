@@ -5,7 +5,7 @@
 #
 
 # The primitive maximal solvable permutation groups of prime power degree s.
-BindGlobal("MIRS_AffineGroups", function(s)
+BindGlobal("MIRS_AffineGroups", MemoizePosIntFunction(function(s)
     local p, k, points, toPerm, translation;
 
     p := SmallestRootInt(s);
@@ -16,14 +16,21 @@ BindGlobal("MIRS_AffineGroups", function(s)
     # the linear part is irreducible, so one translation suffices
     translation := Permutation(points[2], points, {x, y} -> x + y);
 
-    return List(MIRSGL(k, p), function(H)
+    return List(MaximalIrreducibleSolvableSubgroupRepsOfGL(k, p), function(H)
         local G;
 
         G := Group(Concatenation(List(GeneratorsOfGroup(H), toPerm), [translation]));
         SetSize(G, s * Size(H));
         return G;
     end);
-end);
+end));
+
+BindGlobal("MIRS_NrAffineGroups", MemoizePosIntFunction(function(s)
+    local p;
+
+    p := SmallestRootInt(s);
+    return NrMaximalIrreducibleSolvableSubgroupRepsOfGL(LogInt(s, p), p);
+end));
 
 DeclareGlobalName("MIRS_PrimePowerSequences");
 
@@ -46,8 +53,12 @@ end);
 
 # Whether H wr K is maximal solvable, where H is a primitive maximal
 # irreducible solvable subgroup of GL(d,q), and K an iterated wreath product of
-# primitive maximal solvable permutation groups with degrees given by <seq>.
+# primitive maximal solvable permutation groups with degrees given by <seq>. If
+# <seq> is empty, this is H itself.
 BindGlobal("MIRS_IsMaximalSolvableWreathProduct", function(d, q, seq)
+    if IsEmpty(seq) then
+        return true;
+    fi;
     # S_2 wr S_2 < S_4
     if ForAny([2 .. Length(seq)], i -> seq[i-1] = 2 and seq[i] = 2) then
         return false;
@@ -76,32 +87,70 @@ BindGlobal("MIRS_IteratedWreathProduct", function(groups)
     return W;
 end);
 
-BindGlobal("MIRS_ImprimitiveGroups", function(n, q)
-    local result, d, bases, seq, W, H, G;
+# Describes the maximal irreducible solvable subgroups of GL(n,q), without
+# constructing them. They are the groups H wr W, where H is a primitive subgroup
+# of GL(d,q), and W an iterated wreath product of affine groups. We collect the
+# groups with the same d and the same degrees of the affine groups in a block.
+#
+# Returns a record with components
+#   q
+#   nr          number of groups
+#   construct   constructs a primitive group from its type
+#   blocks      list of records with components
+#     types     types of the groups H
+#     degrees   degrees of the affine groups; empty in the last block
+#     nr        number of groups in this block
+BindGlobal("MIRS_Catalogue", function(n, q)
+    local blocks, d, types, seq;
 
-    result := [];
+    blocks := [];
     for d in DivisorsInt(n) do
-        if d = n then
-            continue;
-        fi;
-        bases := PrimitiveMIRSGL(d, q);
+        types := MIRS_PrimitiveTypes(d, q);
         for seq in MIRS_PrimePowerSequences(n / d) do
-            if not MIRS_IsMaximalSolvableWreathProduct(d, q, seq) then
-                continue;
+            if MIRS_IsMaximalSolvableWreathProduct(d, q, seq) then
+                Add(blocks, rec(
+                    types := types,
+                    degrees := seq,
+                    nr := Length(types) * Product(seq, MIRS_NrAffineGroups) ));
             fi;
-            for W in List(MIRS_Tuples(List(seq, MIRS_AffineGroups)),
-                          MIRS_IteratedWreathProduct) do
-                for H in bases do
-                    G := WreathProductOfMatrixGroup(H, W);
-                    G := Group(List(GeneratorsOfGroup(G), g -> ImmutableMatrix(GF(q), g)));
-                    SetSize(G, Size(H)^(n/d) * Size(W));
-                    SetIsSolvableGroup(G, true);
-                    Add(result, G);
-                od;
-            od;
         od;
     od;
-    return result;
+    return rec( q := q, nr := Sum(blocks, block -> block.nr), blocks := blocks,
+                construct := MIRS_PrimitiveGroupConstructor(q) );
+end);
+
+# The i-th group of a catalogue.
+BindGlobal("MIRS_GroupInCatalogue", function(cat, i)
+    local block, H, groups, s, affine, W, F, G;
+
+    for block in cat.blocks do
+        if i <= block.nr then
+            break;
+        fi;
+        i := i - block.nr;
+    od;
+
+    # H varies fastest, followed by the affine groups from left to right
+    i := i - 1;
+    H := cat.construct(block.types[i mod Length(block.types) + 1]);
+    if IsEmpty(block.degrees) then
+        return H;
+    fi;
+    i := QuoInt(i, Length(block.types));
+    groups := [];
+    for s in block.degrees do
+        affine := MIRS_AffineGroups(s);
+        Add(groups, affine[i mod Length(affine) + 1]);
+        i := QuoInt(i, Length(affine));
+    od;
+    W := MIRS_IteratedWreathProduct(groups);
+
+    F := GF(cat.q);
+    G := WreathProductOfMatrixGroup(H, W);
+    G := Group(List(GeneratorsOfGroup(G), g -> ImmutableMatrix(F, g)));
+    SetSize(G, Size(H)^Product(block.degrees) * Size(W));
+    SetIsSolvableGroup(G, true);
+    return G;
 end);
 
 BindGlobal("MIRS_CheckArguments", function(n, q)
@@ -111,27 +160,73 @@ BindGlobal("MIRS_CheckArguments", function(n, q)
     if not IsPrimePowerInt(q) then
         Error("<q> must be a prime power");
     fi;
-    if not IsAvailableMIRSGL(n) then
+end);
+
+BindGlobal("MIRS_IsAvailableDegree",
+    n -> n = 1 or ForAll(Collected(Factors(n)), f -> f[2] <= MIRS_MaxRankGSp(f[1])));
+
+BindGlobal("MIRS_CheckAvailable", function(n, q)
+    MIRS_CheckArguments(n, q);
+    if not MIRS_IsAvailableDegree(n) then
         Error("the groups of degree ", n, " are not available");
     fi;
 end);
 
-InstallGlobalFunction( IsAvailableMIRSGL,
-function(n)
-    if not IsPosInt(n) then
-        Error("<n> must be a positive integer");
+InstallGlobalFunction( NrMaximalIrreducibleSolvableSubgroupRepsOfGL,
+function(n, q)
+    MIRS_CheckArguments(n, q);
+    if not MIRS_IsAvailableDegree(n) then
+        return fail;
     fi;
-    return n = 1 or ForAll(Collected(Factors(n)), f -> f[2] <= MIRS_MaxRankGSp(f[1]));
+    return MIRS_Catalogue(n, q).nr;
 end );
 
-InstallGlobalFunction( PrimitiveMIRSGL,
+InstallGlobalFunction( NrPrimitiveMaximalIrreducibleSolvableSubgroupRepsOfGL,
 function(n, q)
     MIRS_CheckArguments(n, q);
-    return MIRS_PrimitiveGroups(n, q);
+    if not MIRS_IsAvailableDegree(n) then
+        return fail;
+    fi;
+    return Length(MIRS_PrimitiveTypes(n, q));
 end );
 
-InstallGlobalFunction( MIRSGL,
+InstallGlobalFunction( MaximalIrreducibleSolvableSubgroupOfGL,
+function(n, q, i)
+    local cat;
+
+    MIRS_CheckAvailable(n, q);
+    cat := MIRS_Catalogue(n, q);
+    if not i in [1 .. cat.nr] then
+        Error("<i> must be an integer in [ 1 .. ", cat.nr, " ]");
+    fi;
+    return MIRS_GroupInCatalogue(cat, i);
+end );
+
+InstallGlobalFunction( MaximalIrreducibleSolvableSubgroupRepsOfGL,
 function(n, q)
-    MIRS_CheckArguments(n, q);
-    return Concatenation(MIRS_ImprimitiveGroups(n, q), MIRS_PrimitiveGroups(n, q));
+    local cat;
+
+    MIRS_CheckAvailable(n, q);
+    cat := MIRS_Catalogue(n, q);
+    return List([1 .. cat.nr], i -> MIRS_GroupInCatalogue(cat, i));
+end );
+
+InstallGlobalFunction( PrimitiveMaximalIrreducibleSolvableSubgroupRepsOfGL,
+function(n, q)
+    MIRS_CheckAvailable(n, q);
+    return List(MIRS_PrimitiveTypes(n, q), MIRS_PrimitiveGroupConstructor(q));
+end );
+
+InstallGlobalFunction( IteratorMaximalIrreducibleSolvableSubgroupRepsOfGL,
+function(n, q)
+    MIRS_CheckAvailable(n, q);
+    return IteratorByFunctions(rec(
+        cat := MIRS_Catalogue(n, q),
+        pos := 0,
+        IsDoneIterator := iter -> iter!.pos = iter!.cat.nr,
+        NextIterator := function(iter)
+            iter!.pos := iter!.pos + 1;
+            return MIRS_GroupInCatalogue(iter!.cat, iter!.pos);
+        end,
+        ShallowCopy := iter -> rec( cat := iter!.cat, pos := iter!.pos ) ));
 end );
