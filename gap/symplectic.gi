@@ -153,7 +153,8 @@ BindGlobal("MIRS_WordVectorToE1", function(v)
         return MIRS_InverseWord(MIRS_WordSp2([ [c, zero], [d, c^-1] ]));
     fi;
 
-    rest := v{[2 .. 2*l-1]};
+    # not v{[2 .. 2*l-1]}, which before GAP 4.17 may inherit IsZero from v
+    rest := List([2 .. 2*l-1], i -> v[i]);
     if IsZero(rest) then
         return MIRS_WordVectorToE1([c, d]);
     fi;

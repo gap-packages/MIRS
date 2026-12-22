@@ -51,6 +51,9 @@ gap> MIRS_MaximalSolvableGSp(2, 13);
 Error, the subgroups of GSp(4,13) are not available
 
 # words for elements of Sp(2l,r)
+gap> v := ImmutableVector(3, [2,0,0,2] * Z(3)^0);;
+gap> MIRS_EvalWordSp(MIRS_WordVectorToE1(v), 2, 3) * v = [1,0,0,0] * Z(3)^0;
+true
 gap> ForAll([ [1,3], [1,13], [2,3], [2,5], [3,3], [4,7] ], function(lr)
 >   local l, r, G;
 >   l := lr[1]; r := lr[2];
