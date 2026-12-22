@@ -70,8 +70,8 @@ PackageDoc := rec(
 Dependencies := rec(
   GAP := ">= 4.13",
   NeededOtherPackages := [ [ "FactInt", ">= 1.6.3" ] ],
-  # IRREDSOL is only used by the tests
-  SuggestedOtherPackages := [ [ "irredsol", ">= 1.4" ] ],
+  SuggestedOtherPackages := [ ],
+  TestPackages := [ [ "irredsol", ">= 1.4" ] ],
   ExternalConditions := [ ],
 ),
 
