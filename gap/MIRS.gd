@@ -119,11 +119,12 @@ DeclareGlobalFunction( "NrPrimitiveMaximalIrreducibleSolvableSubgroupRepsOfGL" )
 #!
 #! The generators of the groups returned by the functions in this chapter do not
 #! form a polycyclic generating sequence in general. However, the package
-#! provides a method for <Ref Attr="Pcgs" BookName="ref"/> for these groups. It
-#! uses the known structure of the group instead of a permutation
-#! representation, and hence is also suitable for large <M>n</M> and <M>q</M>.
-#! It is only used if the group was returned by a function of this package, and
-#! not for another group with the same generators.
+#! provides methods for <Ref Attr="Pcgs" BookName="ref"/> and
+#! <Ref Attr="IsomorphismPcGroup" BookName="ref"/> for these groups. They
+#! use the known structure of the group instead of a permutation
+#! representation, and hence are also suitable for large <M>n</M> and <M>q</M>.
+#! They are only used if the group was returned by a function of this package,
+#! and not for another group with the same generators.
 #!
 #! The function <Ref Oper="ExponentsOfPcElement" BookName="ref"/> returns
 #! <K>fail</K> for elements which are not in the group. It may have to compute
@@ -138,7 +139,8 @@ DeclareGlobalFunction( "NrPrimitiveMaximalIrreducibleSolvableSubgroupRepsOfGL" )
 #! gap> g := Product(GeneratorsOfGroup(G));;
 #! gap> PcElementByExponents(pcgs, ExponentsOfPcElement(pcgs, g)) = g;
 #! true
-#! gap> Size(PcGroupWithPcgs(pcgs)) = Size(G);
+#! gap> iso := IsomorphismPcGroup(G);;
+#! gap> Size(Range(iso)) = Size(G);
 #! true
 #! @EndExampleSession
 

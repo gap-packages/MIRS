@@ -66,6 +66,32 @@ gap> ForAll([ [2,3], [2,5], [2,7], [3,4], [4,2] ], nq -> ForAll(MIRSGL(nq[1], nq
 >      G -> IdGroup(PcGroupWithPcgs(Pcgs(G))) = IdGroup(Group(GeneratorsOfGroup(G)))));
 true
 
+# isomorphisms to pc groups; for the last group, a permutation representation
+# is not feasible
+gap> checkIso := function(G)
+>   local iso;
+>   iso := IsomorphismPcGroup(G);
+>   return IsPcGroup(Range(iso)) and Size(Range(iso)) = Size(G)
+>     and IsIdenticalObj(Source(iso), G) and IsBijective(iso)
+>     and ForAll([1 .. 10], function(i)
+>       local g, h;
+>       g := Product([1 .. 5], j -> Random(GeneratorsOfGroup(G)));
+>       h := Product([1 .. 5], j -> Random(GeneratorsOfGroup(G)));
+>       return ImagesRepresentative(iso, g * h)
+>              = ImagesRepresentative(iso, g) * ImagesRepresentative(iso, h)
+>          and PreImagesRepresentative(iso, ImagesRepresentative(iso, g)) = g;
+>     end);
+> end;;
+gap> ForAll([ [1,2], [1,9], [2,3], [2,5], [3,4], [4,3], [6,5], [8,3] ],
+>      nq -> ForAll(MIRSGL(nq[1], nq[2]), checkIso));
+true
+gap> checkIso(MaximalIrreducibleSolvableSubgroupOfGL(27, 4, 25));
+true
+gap> checkIso(MaximalIrreducibleSolvableSubgroupOfGL(47, 2, 1));
+true
+gap> IsomorphismPcGroup(MaximalIrreducibleSolvableSubgroupOfGL(37, 2, 1));
+Error, the relative order 616318177 is too large for a pc group
+
 # the exponents involve discrete logarithms in the field with 2^89 elements
 gap> G := MaximalIrreducibleSolvableSubgroupOfGL(89, 2, 1);;
 gap> RelativeOrders(Pcgs(G)) = [ 89, 2^89-1 ];

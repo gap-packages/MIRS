@@ -452,3 +452,29 @@ function(G)
     fi;
     return MIRS_PcgsWreathProduct(G, info.H, info.W);
 end );
+
+InstallMethod( IsomorphismPcGroup,
+    "for a group constructed by MIRS",
+    [ IsMatrixGroup and HasMIRS_Structure ],
+    SUM_FLAGS,  # better than using a nice monomorphism
+function(G)
+    local pcgs, bits, p, P, pcgsP;
+
+    pcgs := Pcgs(G);
+
+    # GAP stores a generator number and a signed exponent of at most 28 bits in
+    # 32 bits; its pc groups do not work if the relative orders exceed that
+    bits := Minimum(28, 31 - Log2Int(Length(pcgs) - 1));
+    p := MaximumList(RelativeOrders(pcgs), 1);
+    if p >= 2^(bits-1) then
+        Error("the relative order ", p, " is too large for a pc group");
+    fi;
+
+    P := PcGroupWithPcgs(pcgs);
+    pcgsP := FamilyPcgs(P);
+
+    # GroupHomomorphismByImagesNC would use a nice monomorphism
+    return GroupHomomorphismByFunction(G, P,
+        g -> PcElementByExponentsNC(pcgsP, ExponentsOfPcElement(pcgs, g)),
+        x -> PcElementByExponentsNC(pcgs, ExponentsOfPcElement(pcgsP, x)));
+end );
