@@ -188,6 +188,8 @@ BindGlobal("MIRS_PrimitiveGroup", function(K, mu, Xs)
     G := Group(List(gens, g -> ImmutableMatrix(GF(q), g)));
     SetSize(G, order);
     SetIsSolvableGroup(G, true);
+    SetMIRS_Structure(G, rec( K := K, mu := mu, twist := twist, primePowers := factors,
+                              nrLifts := List(Xs, X -> Length(X.isometryGens)) ));
     return G;
 end);
 

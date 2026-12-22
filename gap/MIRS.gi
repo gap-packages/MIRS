@@ -150,6 +150,7 @@ BindGlobal("MIRS_GroupInCatalogue", function(cat, i)
     G := Group(List(GeneratorsOfGroup(G), g -> ImmutableMatrix(F, g)));
     SetSize(G, Size(H)^Product(block.degrees) * Size(W));
     SetIsSolvableGroup(G, true);
+    SetMIRS_Structure(G, rec( H := H, W := W ));
     return G;
 end);
 

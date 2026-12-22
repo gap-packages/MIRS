@@ -114,3 +114,37 @@ DeclareGlobalFunction( "PrimitiveMaximalIrreducibleSolvableSubgroupRepsOfGL" );
 #! 3
 #! @EndExampleSession
 DeclareGlobalFunction( "NrPrimitiveMaximalIrreducibleSolvableSubgroupRepsOfGL" );
+
+#! @Section Polycyclic generating sequences
+#!
+#! The generators of the groups returned by the functions in this chapter do not
+#! form a polycyclic generating sequence in general. However, the package
+#! provides a method for <Ref Attr="Pcgs" BookName="ref"/> for these groups. It
+#! uses the known structure of the group instead of a permutation
+#! representation, and hence is also suitable for large <M>n</M> and <M>q</M>.
+#! It is only used if the group was returned by a function of this package, and
+#! not for another group with the same generators.
+#!
+#! The function <Ref Oper="ExponentsOfPcElement" BookName="ref"/> returns
+#! <K>fail</K> for elements which are not in the group. It may have to compute
+#! discrete logarithms in the fields with <M>q^v</M> elements, where <M>v</M>
+#! divides <M>n</M>. If <M>q^v-1</M> has a prime divisor greater than
+#! <M>2^{44}</M>, then this can lead to an error.
+#! @BeginExampleSession
+#! gap> G := MaximalIrreducibleSolvableSubgroupOfGL(27, 4, 25);;
+#! gap> pcgs := Pcgs(G);;
+#! gap> RelativeOrders(pcgs);
+#! [ 2, 5, 2, 2, 2, 2, 2, 3, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3 ]
+#! gap> g := Product(GeneratorsOfGroup(G));;
+#! gap> PcElementByExponents(pcgs, ExponentsOfPcElement(pcgs, g)) = g;
+#! true
+#! gap> Size(PcGroupWithPcgs(pcgs)) = Size(G);
+#! true
+#! @EndExampleSession
+
+# How a group was constructed, for use by the Pcgs method: a record with
+# components H and W for the wreath product of H and W, else with components
+#   K, mu, twist  as in MIRS_PrimitiveGroup
+#   primePowers   the pairs [r, l] such that r^l exactly divides mu
+#   nrLifts       for each of them the number of generators for X0
+DeclareAttribute( "MIRS_Structure", IsMatrixGroup );
