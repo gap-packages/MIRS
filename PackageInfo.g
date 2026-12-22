@@ -12,7 +12,7 @@ PackageName := "MIRS",
 Subtitle := "Maximal irreducible solvable subgroups of GL(n,q)",
 Version := "0.1",
 Date := "22/12/2026", # dd/mm/yyyy format
-License := "custom",
+License := "custom", # TODO: to be agreed with all authors
 
 Persons := [
   rec(
@@ -53,7 +53,10 @@ ArchiveURL      := Concatenation( ~.SourceRepository.URL,
 
 ArchiveFormats := ".tar.gz",
 
-AbstractHTML   :=  "",
+AbstractHTML := "The <span class=\"pkgname\">MIRS</span> package constructs \
+the maximal irreducible solvable subgroups of <i>GL(n,q)</i> up to conjugacy, \
+for all prime powers <i>q</i> and all <i>n</i> up to 127, as well as many \
+larger <i>n</i>.",
 
 PackageDoc := rec(
   BookName  := "MIRS",
@@ -66,8 +69,9 @@ PackageDoc := rec(
 
 Dependencies := rec(
   GAP := ">= 4.13",
-  NeededOtherPackages := [ ],
-  SuggestedOtherPackages := [ ],
+  NeededOtherPackages := [ [ "FactInt", ">= 1.6.3" ] ],
+  # IRREDSOL is only used by the tests
+  SuggestedOtherPackages := [ [ "irredsol", ">= 1.4" ] ],
   ExternalConditions := [ ],
 ),
 

@@ -3,8 +3,18 @@
 #
 # This file is a script which compiles the package manual.
 #
-if fail = LoadPackage("AutoDoc", "2018.02.14") then
-    Error("AutoDoc version 2018.02.14 or newer is required.");
+if fail = LoadPackage("AutoDoc", "2019.07.17") then
+    Error("AutoDoc version 2019.07.17 or newer is required.");
 fi;
 
-AutoDoc( rec( scaffold := true, autodoc := true ) );
+AutoDoc( rec(
+    scaffold := rec(
+        bib := "MIRS.bib",
+        entities := rec(
+            Magma := "<Package>Magma</Package>",
+            IRREDSOL := "<Package>IRREDSOL</Package>",
+        ),
+    ),
+    autodoc := true,
+    extract_examples := true,
+) );

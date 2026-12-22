@@ -5,3 +5,5 @@
 #
 
 ReadPackage( "MIRS", "gap/MIRS.gd");
+
+DeclareAutoreadableVariables( "MIRS", "data/GSp.g", [ "MIRS_GSP_DATA" ] );

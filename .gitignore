@@ -27,3 +27,6 @@
 
 /tmp/
 /gh-pages/
+
+# extracted from the manual by makedoc.g
+/tst/mirs*.tst

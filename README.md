@@ -1,19 +1,26 @@
 # The GAP package MIRS
 
-TODO: add a description of your package; perhaps also instructions how to
-install and use it, resp. where to find out more
+This package constructs the maximal irreducible solvable subgroups of GL(n,q)
+up to conjugacy, for arbitrary prime powers q and all n ≤ 127, as well as many
+larger n. It is a GAP version of the Magma package
+[MIRS](https://github.com/korhonenmikko/MIRS) by Mikko Korhonen, and is based
+on the classification in his book [*Maximal Solvable Subgroups of Finite
+Classical Groups*](https://doi.org/10.1007/978-3-031-62915-0) (Lecture Notes in
+Mathematics 2346, Springer, 2024).
 
+    gap> LoadPackage("MIRS");
+    gap> List(MIRSGL(4,3), Size);
+    [ 4608, 320, 2304, 640 ]
+    gap> List(PrimitiveMIRSGL(4,3), Size);
+    [ 320, 2304, 640 ]
+
+Run `gap makedoc.g` to build the manual.
 
 ## Contact
 
-TODO: add info on how to contact you and/or how to report issues with your
-package
+Please report issues at <https://github.com/gap-packages/MIRS/issues>.
 
 ## License
 
-TODO: Provide information on the license of your package. A license is
-important as it determines who has a right to distribute your package.
-TODO: Replace the placeholder text in LICENSE with the full text of your
-chosen license, then make sure the License entry in PackageInfo.g and
-this README describe the same license.
-
+No license has been chosen yet. Until then, this package must not be
+distributed.
