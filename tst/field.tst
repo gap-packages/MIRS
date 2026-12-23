@@ -16,5 +16,14 @@ true
 gap> ForAll([ [3,64], [3,100], [4,81], [7,60] ], qv -> check(qv[1], qv[2]));
 true
 
+# solutions of a^2 + b^2 = -1, also in large prime fields
+gap> ForAll(Concatenation(Filtered([3 .. 1000], IsPrimeInt),
+>                         List([10^12, 10^20, 10^20+100, 10^30], NextPrimeInt)), function(p)
+>   local ab;
+>   ab := MIRS_SumOfSquaresMinusOne(p);
+>   return ab[1]^2 + ab[2]^2 = -Z(p)^0;
+> end);
+true
+
 #
 gap> STOP_TEST( "field.tst" );

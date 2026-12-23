@@ -37,6 +37,9 @@ true
 # a field that is not small
 gap> List(MIRSGL(2, 65537), Size);
 [ 8589934592, 8590196736, 1572864 ]
+gap> q := NextPrimeInt(10^20);;
+gap> List(MIRSGL(2, q), Size) = [ 2*(q-1)^2, 2*(q^2-1), 24*(q-1) ];
+true
 
 # arguments
 gap> Filtered([1 .. 300], n -> NrMaximalIrreducibleSolvableSubgroupRepsOfGL(n, 2) = fail);

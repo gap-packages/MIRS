@@ -24,8 +24,15 @@ BindGlobal("MIRS_SumOfSquaresMinusOne", function(p)
     if p mod 4 = 1 then
         return [Z(p)^((p-1)/4), 0*one];
     fi;
-    a := First([1 .. p-1], i -> Legendre(-1-i^2, p) = 1) * one;
-    return [a, RootFFE(GF(p), -one - a^2, 2)];
+    a := 1;
+    while Legendre(-1-a^2, p) <> 1 do
+        a := a + 1;
+    od;
+    a := a * one;
+
+    # for squares, raising to the power (p+1)/4 yields a square root; RootFFE
+    # would compute a discrete logarithm
+    return [a, (-one - a^2)^((p+1)/4)];
 end);
 
 # The maximal irreducible solvable subgroups of GSp(2,r) = GL(2,r), r odd.
