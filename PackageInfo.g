@@ -11,8 +11,8 @@ SetPackageInfo( rec(
 PackageName := "MIRS",
 Subtitle := "Maximal irreducible solvable subgroups of GL(n,q)",
 Version := "0.1",
-Date := "22/12/2026", # dd/mm/yyyy format
-License := "custom", # TODO: to be agreed with all authors
+Date := "23/12/2026", # dd/mm/yyyy format
+License := "GPL-2.0-or-later",
 
 Persons := [
   rec(

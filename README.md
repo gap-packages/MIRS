@@ -22,7 +22,8 @@ Run `gap makedoc.g` to build the manual.
 The mathematics in this package is the work of Mikko Korhonen: the
 classification in the book, the construction of the groups derived from it, and
 the precomputed data on subgroups of symplectic groups. The latter two come from
-his Magma package. Max Horn ported it to GAP and maintains the GAP version.
+his Magma package and are used with his permission. Max Horn ported it to GAP
+and maintains the GAP version.
 
 ## Contact
 
@@ -30,5 +31,7 @@ Please report issues at <https://github.com/gap-packages/MIRS/issues>.
 
 ## License
 
-No license has been chosen yet. Until then, this package must not be
-distributed.
+MIRS is free software; you can redistribute it and/or modify it under the terms
+of the GNU General Public License as published by the Free Software Foundation;
+either version 2 of the License, or (at your option) any later version. See the
+file `LICENSE` for details.

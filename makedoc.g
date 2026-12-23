@@ -11,6 +11,13 @@ AutoDoc( rec(
     scaffold := rec(
         bib := "MIRS.bib",
         TitlePage := rec(
+            Copyright := """
+                &copyright; 2024-2026 by Mikko Korhonen and Max Horn<P/>
+                &MIRS; is free software; you can redistribute it and/or modify
+                it under the terms of the GNU General Public License as
+                published by the Free Software Foundation; either version 2 of
+                the License, or (at your option) any later version.
+                """,
             Acknowledgements := """
                 The mathematics in this package is the work of Mikko Korhonen:
                 the classification in <Cite Key="Kor24"/>, the construction of
