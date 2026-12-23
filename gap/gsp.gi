@@ -35,7 +35,8 @@ BindGlobal("MIRS_SumOfSquaresMinusOne", function(p)
     return [a, (-one - a^2)^((p+1)/4)];
 end);
 
-# The maximal irreducible solvable subgroups of GSp(2,r) = GL(2,r), r odd.
+# The maximal irreducible solvable subgroups of GSp(2,r) = GL(2,r), r odd. Here
+# <multGen> is a matrix over GF(r).
 BindGlobal("MIRS_MaximalSolvableGSp2", function(r)
     local result, one, zero, z, zz, tr, t, s, ab, A, B, C, E, root, gens, h;
 

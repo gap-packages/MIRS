@@ -66,8 +66,8 @@ BindGlobal("MIRS_IsMaximalSolvableWreathProduct", function(d, q, seq)
     if d > 1 then
         return true;
     fi;
-    # GL(1,2) wr K is reducible; the other cases are contained in solvable
-    # primitive groups
+    # GL(1,2) wr K is reducible; in the other cases, GL(1,q) wr S_{seq[1]} is
+    # contained in a solvable primitive group
     return q <> 2
         and not (seq[1] = 2 and q in [3, 5])
         and not (seq[1] = 3 and q = 4)

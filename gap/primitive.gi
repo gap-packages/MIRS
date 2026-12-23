@@ -14,11 +14,13 @@
 # or v/2.
 #
 
-# Generators for the normaliser of the extraspecial group r^{1+2l} in
-# GL(mu,K), where K is as returned by MIRS_MatrixField.
+# Generators for the normaliser of an extraspecial group R of order r^{1+2l} in
+# GL(r^l,K), modulo K^*, where K is as returned by MIRS_MatrixField. They act on
+# one factor of the tensor product K^mu.
 #
-# We index the rows of matrices over K by i in [0 .. mu-1], and let x_t(i) be
-# the digit of i in base r with place value weights[t]. The generators are
+# We index the rows and columns of matrices over K by i in [0 .. mu-1], and let
+# x_t(i) be the digit of i in base r with place value weights[t]. Acting on
+# column vectors, the generators are
 #
 #   A_t = diag( th^(x_t) ),   B_t: x_t -> x_t + 1
 #
@@ -29,6 +31,10 @@
 #
 # where th is a root of unity of order r. For type "-" the operators with index
 # t = l are different, and D_{s,l} acts as A_l if x_s = 1, trivially otherwise.
+#
+# For g = C_t, D_{s,t}, E_t, the map y -> g * y * g^-1 induces the element of
+# the same name in gap/symplectic.gi on R / Z(R), where e_t and f_t are the
+# images of A_t and B_t.
 #
 # Returns a record with components A and B, and functions C, D and E.
 BindGlobal("MIRS_ExtraspecialNormalizer", function(K, mu, r, weights, type)
@@ -149,7 +155,7 @@ BindGlobal("MIRS_PrimitiveGroup", function(K, mu, Xs)
     one := IdentityMat(mu * K.v, GF(q));
 
     # The group contains an element inducing x -> x^q on K, unless some X only
-    # contains elements scaling the form by squares, and q is not a square.
+    # contains elements scaling the form by squares, and q is a nonsquare mod r.
     twist := 1;
     if ForAny([1 .. Length(factors)],
               i -> Xs[i].multiplier = 2 and Legendre(q, factors[i][1]) = -1) then

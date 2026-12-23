@@ -297,7 +297,7 @@ BindGlobal("MIRS_DivideFromLeft", function(inverses, exps, c)
 end);
 
 # A Pcgs for a group returned by MIRS_PrimitiveGroup(K, mu, Xs), where
-# info.nrLifts[i] is the number of generators of the group Xs[i].
+# info.nrLifts[i] is the number of generators of X0 for X = Xs[i].
 BindGlobal("MIRS_PcgsPrimitiveGroup", function(G, info)
     local K, v, gens, unit, last, factors, pos, i, r, l, basis, lifts, theta,
           primes, unitPrimes, unitExponents, conjugates, lastInv, sequence,

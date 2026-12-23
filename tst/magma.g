@@ -2,7 +2,7 @@
 # MIRS: Maximal irreducible solvable subgroups of GL(n,q)
 #
 # Results of the Magma package MIRS by Mikko Korhonen, computed with Magma
-# V2.30-1, for n and q beyond the range of IRREDSOL.
+# V2.30-1, mostly for n and q beyond the range of IRREDSOL.
 #
 
 # entries [ n, q, orders ], where orders are those of the groups in MIRSGL(n,q)

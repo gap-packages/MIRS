@@ -4,7 +4,8 @@
 # Metrically completely reducible maximal solvable subgroups X of GSp(2l,r),
 # r prime, up to conjugacy. For r = 2 these are the groups in GO^+(2l,2),
 # followed by those in GO^-(2l,2). Converted from GSp_data.m of the Magma
-# package MIRS by Mikko Korhonen.
+# package MIRS by Mikko Korhonen. The names G_{mu,nu}^{B_i}(...) are those in
+# his book "Maximal Solvable Subgroups of Finite Classical Groups".
 #
 # MIRS_GSP_DATA[r][l] is a list of records with the following components, where
 # X0 denotes the intersection of X with Sp(2l,r):
@@ -617,7 +618,7 @@ rec(
 #   G6  = G_{1,4}^{B_2} x (O_2^-(2) wr S_2)
 #   G7  = G_{1,3}^{B_1} x (O_2^-(2) wr S_3)
 #   G8  = G_{1,3}^{B_1} x G_{3,1}^{B_2}(GSp(2,3))
-#   G9  = G_{3,2}^{B_2}(GSp(2,3)) x G_{1,2}^{B_1} x O_2^-(2)
+#   G9  = G_{3,1}^{B_2}(GSp(2,3)) x G_{1,2}^{B_2} x O_2^-(2)
 #   G1  = G_{1,2}^{B_2} wr S_3
 rec(
   isometryGens := [
@@ -755,7 +756,7 @@ rec(
       [5,5],[4,5]] ],
   multiplier := 1, type := "-", maximalXcirc := true ),
 # GOMinus12_G9
-#   G9  = G_{3,2}^{B_2}(GSp(2,3)) x G_{1,2}^{B_1} x O_2^-(2)
+#   G9  = G_{3,1}^{B_2}(GSp(2,3)) x G_{1,2}^{B_2} x O_2^-(2)
 rec(
   isometryGens := [
     [[4,5],[4,4],[4,5],[5,5],[4,5],[3,4],[4,4],[3,4],[3,3],[4,5],[5,5],
@@ -2359,7 +2360,7 @@ rec(
 MIRS_GSP_DATA[5][3] := [
 # GSp6_5_G1
 #   GSp(6,5)                                                         order of (G \cap Sp(6,5))
-#   G1  = G_{1,1}^{B_2} wr S_3                                                 10683
+#   G1  = G_{1,1}^{B_2} wr S_3                                                 10368
 #   G2  = G_{2,1}^{B_3}(O_2^-(2)) wr S_3                                       82944
 #   G3  = G_{1,3}^{B_1}                                                        744
 #   G4  = G_{1,3}^{B_2}                                                        756
@@ -2943,10 +2944,6 @@ MIRS_GSP_DATA[7][2] := [
 #   G8  = G_{2,1}^{B_2}( O_2^{-}(2) );
 #   G9  = G_{4,1}^{B_3}( G_{1,2}^{B_2} );
 #   G10 = (G_{1,1}^{B_1} x G_{1,1}^{B_2}) \cap GSp(4,7); order 1152.
-#   PrimitiveElement(GF(7)) = 3
-#   Transpose(multgen) * O * multgen = 3 * O;
-#   where O = InvariantBilinearForm for Sp(4,7).
-#   (G_{1,1}^{B_1} x G_{1,1}^{B_2}) \cap GSp(4,7); order 1152.
 #   G1  = (G_{1,1}^{B_1} wr S_2) \cap GSp(4,7).
 rec(
   isometryGens := [
