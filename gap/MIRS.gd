@@ -18,6 +18,10 @@
 #! <M>r \geq 13</M>. The smallest degrees excluded by this are 128, 169, 243,
 #! 256 and 289.
 #!
+#! Constructing the groups, but not counting them, requires the prime
+#! factorization of <M>q^v-1</M> for divisors <M>v</M> of <M>n</M>. This may not
+#! be feasible if <M>q^n</M> is large.
+#!
 #! The package &IRREDSOL; provides <E>all</E> irreducible solvable subgroups of
 #! <M>GL(n,q)</M>, and functions to identify a given group among them, but only
 #! for <M>q^n &lt; 2^{24}</M>.
