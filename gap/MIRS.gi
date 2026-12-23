@@ -158,7 +158,7 @@ BindGlobal("MIRS_CheckArguments", function(n, q)
     if not IsPosInt(n) then
         Error("<n> must be a positive integer");
     fi;
-    if not IsPrimePowerInt(q) then
+    if not (IsPosInt(q) and IsPrimePowerInt(q)) then
         Error("<q> must be a prime power");
     fi;
 end);
@@ -226,6 +226,9 @@ function(n, q)
         pos := 0,
         IsDoneIterator := iter -> iter!.pos = iter!.cat.nr,
         NextIterator := function(iter)
+            if IsDoneIterator(iter) then
+                Error("<iter> is exhausted");
+            fi;
             iter!.pos := iter!.pos + 1;
             return MIRS_GroupInCatalogue(iter!.cat, iter!.pos);
         end,

@@ -41,6 +41,8 @@ gap> IsDoneIterator(iter);
 true
 gap> List([1 .. 3], i -> Size(NextIterator(copy)));
 [ 320, 2304, 640 ]
+gap> NextIterator(iter);
+Error, <iter> is exhausted
 
 # arguments
 gap> MaximalIrreducibleSolvableSubgroupOfGL(4, 3, 5);
@@ -52,6 +54,8 @@ Error, the groups of degree 128 are not available
 gap> IteratorMaximalIrreducibleSolvableSubgroupRepsOfGL(128, 3);
 Error, the groups of degree 128 are not available
 gap> NrMaximalIrreducibleSolvableSubgroupRepsOfGL(2, 6);
+Error, <q> must be a prime power
+gap> NrMaximalIrreducibleSolvableSubgroupRepsOfGL(2, -3);
 Error, <q> must be a prime power
 gap> NrMaximalIrreducibleSolvableSubgroupRepsOfGL(0, 3);
 Error, <n> must be a positive integer
