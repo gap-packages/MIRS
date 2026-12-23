@@ -125,12 +125,6 @@ DeclareGlobalFunction( "NrPrimitiveMaximalIrreducibleSolvableSubgroupRepsOfGL" )
 #! representation, and hence are also suitable for large <M>n</M> and <M>q</M>.
 #! They are only used if the group was returned by a function of this package,
 #! and not for another group with the same generators.
-#!
-#! The function <Ref Oper="ExponentsOfPcElement" BookName="ref"/> returns
-#! <K>fail</K> for elements which are not in the group. It may have to compute
-#! discrete logarithms in the fields with <M>q^v</M> elements, where <M>v</M>
-#! divides <M>n</M>. If <M>q^v-1</M> has a prime divisor greater than
-#! <M>2^{44}</M>, then this can lead to an error.
 #! @BeginExampleSession
 #! gap> G := MaximalIrreducibleSolvableSubgroupOfGL(27, 4, 25);;
 #! gap> pcgs := Pcgs(G);;
