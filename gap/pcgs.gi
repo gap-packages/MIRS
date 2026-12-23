@@ -9,15 +9,23 @@
 # on the factors of the series, not computed in a permutation representation.
 #
 
-# A Pcgs with a component <exponents>, a function that maps a matrix to its
-# exponents, or to fail if the matrix is not in the group.
+# A Pcgs with a component <exponents>, a function that maps a matrix of the right
+# size to its exponents, or to fail if the matrix is not in the group.
 DeclareCategory("IsMIRSPcgs", IsPcgs);
 
 InstallMethod( ExponentsOfPcElement,
     "for a Pcgs constructed by MIRS",
     IsCollsElms,
     [ IsMIRSPcgs, IsMatrix ],
-    {pcgs, g} -> pcgs!.exponents(g) );
+function(pcgs, g)
+    local n;
+
+    n := DimensionOfMatrixGroup(GroupOfPcgs(pcgs));
+    if NrRows(g) <> n or NrCols(g) <> n then
+        return fail;
+    fi;
+    return pcgs!.exponents(g);
+end );
 
 BindGlobal("MIRS_MakePcgs", function(G, sequence, orders, exponents)
     local pcgs;
@@ -29,6 +37,15 @@ BindGlobal("MIRS_MakePcgs", function(G, sequence, orders, exponents)
     SetOneOfPcgs(pcgs, One(G));
     SetGroupOfPcgs(pcgs, G);
     return pcgs;
+end);
+
+# The matrix <mat> in the best representation for matrices over F, or fail if it
+# has entries outside of F; then ImmutableMatrix may return a wrong matrix.
+BindGlobal("MIRS_MatrixOverField", function(F, mat)
+    if ForAny(mat, row -> ForAny(row, x -> not x in F)) then
+        return fail;
+    fi;
+    return ImmutableMatrix(F, mat);
 end);
 
 # The prime factors of n, with multiplicities, in descending order.
@@ -367,8 +384,9 @@ BindGlobal("MIRS_PcgsPrimitiveGroup", function(G, info)
         od;
 
         # now c is in K^* if g is in G
-        unitPart := ImmutableMatrix(GF(K.q), c{[1 .. v]}{[1 .. v]});
-        if c <> MIRS_BlockMatrix(K, info.mu, i -> [ [i, unitPart] ]) then
+        unitPart := MIRS_MatrixOverField(GF(K.q), c{[1 .. v]}{[1 .. v]});
+        if unitPart = fail
+           or c <> MIRS_BlockMatrix(K, info.mu, i -> [ [i, unitPart] ]) then
             return fail;
         fi;
         exps := unitExponents(unitPart);
@@ -426,7 +444,10 @@ BindGlobal("MIRS_PcgsWreathProduct", function(G, H, W)
 
         result := ShallowCopy(ExponentsOfPcElement(pcgsW, w));
         for i in [1 .. m] do
-            h := ImmutableMatrix(F, g{block(i/w)}{block(i)});
+            h := MIRS_MatrixOverField(F, g{block(i/w)}{block(i)});
+            if h = fail then
+                return fail;
+            fi;
             exps := ExponentsOfPcElement(pcgsH, h);
             if exps = fail then
                 return fail;

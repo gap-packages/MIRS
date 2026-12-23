@@ -61,6 +61,21 @@ gap> ForAll([ [2,5], [2,7], [3,4], [4,3], [6,2] ], nq -> ForAll(MIRSGL(nq[1], nq
 >   end));
 true
 
+# neither do matrices over a larger field, singular matrices, and those of
+# another dimension
+gap> ForAll([ [2,3], [4,3], [3,4], [2,5], [6,2] ], nq -> ForAll(MIRSGL(nq[1], nq[2]),
+>   function(G)
+>     local n, F, z, mats;
+>     n := nq[1];
+>     F := GF(nq[2]^2);
+>     z := PrimitiveElement(F);
+>     mats := [ z * One(G), z * G.1, IdentityMat(n+1, F), IdentityMat(n-1, F),
+>               NullMat(n, n, F) ];
+>     Append(mats, List(mats, mat -> ImmutableMatrix(F, mat)));
+>     return ForAll(mats, mat -> ExponentsOfPcElement(Pcgs(G), mat) = fail);
+>   end));
+true
+
 # the sequence defines the right group
 gap> ForAll([ [2,3], [2,5], [2,7], [3,4], [4,2] ], nq -> ForAll(MIRSGL(nq[1], nq[2]),
 >      G -> IdGroup(PcGroupWithPcgs(Pcgs(G))) = IdGroup(Group(GeneratorsOfGroup(G)))));
