@@ -5,12 +5,13 @@
 #
 # Each of them is determined by a factorization n = mu * v and, for each prime
 # power r^l exactly dividing mu, a subgroup X of GSp(2l,r), where r divides
-# q^v-1. It normalises the field K = GF(q^v), and its intersection with
-# GL(mu,K) has the normal series
+# q^v-1. It normalises the field K = GF(q^v) and has the normal series
 #
-#   K^*  <  K^* * R  <  G,   R a product of extraspecial groups r^{1+2l},
+#   K^*  <=  K^* * R  <=  C  <=  G,   C = C_G(K^*) = G \cap GL(mu,K),
 #
-# where G / (K^* * R) is the product of the groups X0 = X \cap Sp(2l,r).
+# where R is a product of extraspecial groups r^{1+2l}, C / (K^* * R) is the
+# product of the groups X0 = X \cap Sp(2l,r), and G / C is cyclic of order v
+# or v/2.
 #
 
 # Generators for the normaliser of the extraspecial group r^{1+2l} in
