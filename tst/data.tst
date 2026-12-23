@@ -6,8 +6,8 @@ gap> form := function(l, r)
 >   local J, i;
 >   J := NullMat(2*l, 2*l, GF(r));
 >   for i in [1 .. l] do
->     J[i][2*l+1-i] := Z(r)^0;
->     J[2*l+1-i][i] := -Z(r)^0;
+>     J[i,2*l+1-i] := Z(r)^0;
+>     J[2*l+1-i,i] := -Z(r)^0;
 >   od;
 >   return J;
 > end;;
@@ -16,7 +16,7 @@ gap> form := function(l, r)
 gap> multiplier := function(g, J)
 >   local im;
 >   im := TransposedMat(g) * J * g;
->   if im = im[1][Length(g)] * J then return im[1][Length(g)]; fi;
+>   if im = im[1,Length(g)] * J then return im[1,Length(g)]; fi;
 >   return fail;
 > end;;
 gap> check := function(X, l, r)

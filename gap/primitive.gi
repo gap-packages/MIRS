@@ -43,7 +43,7 @@ BindGlobal("MIRS_ExtraspecialNormalizer", function(K, mu, r, weights, type)
     # the r x r matrix <mat> over K acting on the digit x_t
     onDigit := function(t, mat)
         return i -> List([0 .. r-1], y ->
-            [i + (y - digit(t, i)) * weights[t], mat[digit(t, i) + 1][y + 1]]);
+            [i + (y - digit(t, i)) * weights[t], mat[digit(t, i) + 1, y + 1]]);
     end;
 
     gens := rec();

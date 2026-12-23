@@ -61,7 +61,7 @@ BindGlobal("MIRS_MatrixField", function(q, v)
     f := MIRS_PrimitivePolynomial(q, v);
     gen := NullMat(v, v, F);
     for i in [1 .. v-1] do
-        gen[i][i+1] := One(F);
+        gen[i,i+1] := One(F);
     od;
     gen[v] := -f{[1 .. v]};
 
@@ -71,7 +71,7 @@ BindGlobal("MIRS_MatrixField", function(q, v)
     else
         x := ImmutableVector(F, [Zero(F), One(F)]);
         rows := NullMat(v, v, F);
-        rows[1][1] := One(F);
+        rows[1,1] := One(F);
         for i in [2 .. v] do
             pow := PowerModCoeffs(x, q*(i-1), f);
             rows[i]{[1 .. Length(pow)]} := pow;

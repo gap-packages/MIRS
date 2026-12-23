@@ -28,7 +28,7 @@ BindGlobal("MIRS_Elementary", function(r, dim, entries)
 
     mat := IdentityMat(dim, GF(r));
     for e in entries do
-        mat[e[1]][e[2]] := mat[e[1]][e[2]] + e[3] * Z(r)^0;
+        mat[e[1],e[2]] := mat[e[1],e[2]] + e[3] * Z(r)^0;
     od;
     return mat;
 end);
@@ -109,10 +109,10 @@ end);
 BindGlobal("MIRS_WordSp2", function(g)
     local a, b, c, d, exps, word, i;
 
-    a := g[1][1];
-    b := g[1][2];
-    c := g[2][1];
-    d := g[2][2];
+    a := g[1,1];
+    b := g[1,2];
+    c := g[2,1];
+    d := g[2,2];
     if IsZero(c) then
         exps := [-1, 1-d, a, (b+d-1)/a];
     else
@@ -187,11 +187,11 @@ BindGlobal("MIRS_WordSp", function(g)
     # find a word h with h*g*e_1 = e_1 and h*g*f_1 = f_1
     word := MIRS_WordVectorToE1(TransposedMat(g)[1]);
     h := MIRS_EvalWordSp(word, l, r) * g;
-    c := h[1][2*l];
+    c := h[1,2*l];
     if not IsZero(c) then
         word := Concatenation([ [1, 0, Int(-c)] ], word);
     fi;
-    rest := List([2 .. 2*l-1], i -> h[i][2*l]);
+    rest := List([2 .. 2*l-1], i -> h[i,2*l]);
     if not IsZero(rest) then
         word := Concatenation(
             [ [1,2,-1] ], MIRS_ShiftWord(MIRS_WordVectorToE1(rest)), word);
